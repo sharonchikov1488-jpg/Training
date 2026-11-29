@@ -6,66 +6,30 @@
 <title>Календарь тренировок</title>
 <style>
   :root {
-    --bg: #0f1115;
-    --card: #1a1e26;
-    --card2: #232833;
-    --border: #2c3340;
-    --text: #e8ecf1;
-    --muted: #8a93a3;
-    --accent: #4c8dff;
-    --green: #2ecc71;
-    --red: #ff5c5c;
-    --bench: #4c8dff;
-    --squat: #f5a623;
-    --dead: #b06cff;
+    --bg: #0f1115; --card: #1a1e26; --card2: #232833; --border: #2c3340;
+    --text: #e8ecf1; --muted: #8a93a3; --accent: #4c8dff; --green: #2ecc71;
+    --red: #ff5c5c; --bench: #4c8dff; --squat: #f5a623; --dead: #b06cff;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    padding: 12px 12px 28px;
-    max-width: 760px;
-    margin: 0 auto;
-    min-height: 100vh;
-    -webkit-font-smoothing: antialiased;
+    background: var(--bg); color: var(--text); padding: 12px 12px 28px;
+    max-width: 760px; margin: 0 auto; min-height: 100vh; -webkit-font-smoothing: antialiased;
   }
 
-  .week-nav {
-    display: flex; align-items: center; gap: 8px;
-    background: var(--card); border-radius: 14px;
-    padding: 8px; margin-bottom: 10px;
-  }
-  .week-nav button {
-    background: var(--card2); border: 1px solid var(--border);
-    color: var(--text); width: 44px; height: 44px;
-    border-radius: 10px; font-size: 24px; line-height: 1;
-    cursor: pointer;
-  }
+  .week-nav { display: flex; align-items: center; gap: 8px; background: var(--card); border-radius: 14px; padding: 8px; margin-bottom: 10px; }
+  .week-nav button { background: var(--card2); border: 1px solid var(--border); color: var(--text); width: 44px; height: 44px; border-radius: 10px; font-size: 24px; line-height: 1; cursor: pointer; }
   .week-nav button:disabled { opacity: .35; cursor: default; }
   .week-nav button:not(:disabled):active { background: #2c3340; }
   .week-label { flex: 1; text-align: center; font-weight: 600; font-size: 15px; }
   .week-label small { display: block; color: var(--muted); font-weight: 400; font-size: 12px; margin-top: 2px; }
+  
+  .icon-btn { background: none; border: none; font-size: 20px; cursor: pointer; color: var(--muted); padding: 0 4px; }
+  .icon-btn:active { color: var(--text); }
 
-  .days {
-    display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 5px;
-    margin-bottom: 12px;
-  }
-  .day {
-    appearance: none; font: inherit; cursor: pointer;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    color: var(--text);
-    padding: 8px 2px;
-    display: flex; flex-direction: column; align-items: center;
-    gap: 2px;
-    min-height: 86px;
-    transition: border-color .15s, background .15s;
-  }
+  .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; margin-bottom: 12px; }
+  .day { appearance: none; font: inherit; cursor: pointer; background: var(--card); border: 1px solid var(--border); border-radius: 12px; color: var(--text); padding: 8px 2px; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 86px; transition: border-color .15s, background .15s; }
   .day .dow { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
   .day .dnum { font-size: 18px; font-weight: 700; line-height: 1.05; }
   .day .dmon { font-size: 9px; color: var(--muted); }
@@ -75,204 +39,69 @@
   .day.selected { outline: 2px solid var(--accent); outline-offset: 1px; }
   .day.past { opacity: .82; }
 
-  .badge {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 20px; height: 20px; border-radius: 50%;
-    font-size: 11px; font-weight: 700; color: #fff;
-  }
-  .badge-bench { background: var(--bench); }
-  .badge-squat { background: var(--squat); }
-  .badge-dead  { background: var(--dead); }
-  .badge-done  { background: var(--green); }
-  .badge-partial {
-    width: auto; min-width: 20px;
-    padding: 0 5px;
-    height: 18px;
-    border-radius: 9px;
-    background: rgba(46,204,113,.20);
-    border: 1px solid rgba(46,204,113,.55);
-    color: var(--green);
-    font-size: 9px;
-    font-weight: 700;
-  }
+  .badge { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; font-size: 11px; font-weight: 700; color: #fff; }
+  .badge-bench { background: var(--bench); } .badge-squat { background: var(--squat); } .badge-dead { background: var(--dead); } .badge-done { background: var(--green); }
+  .badge-partial { width: auto; min-width: 20px; padding: 0 5px; height: 18px; border-radius: 9px; background: rgba(46,204,113,.20); border: 1px solid rgba(46,204,113,.55); color: var(--green); font-size: 9px; font-weight: 700; }
 
-  .detail {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 14px;
-    min-height: 96px;
-  }
+  .detail { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; min-height: 96px; }
   .detail .empty { color: var(--muted); text-align: center; padding: 22px 0; font-size: 14px; }
-  .detail-head {
-    display: flex; justify-content: space-between; align-items: center;
-    margin-bottom: 10px; color: var(--muted); font-size: 13px;
-  }
+  .detail-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; color: var(--muted); font-size: 13px; }
   .detail-head .progress { color: var(--muted); font-size: 12px; }
   .detail-head .progress.all-done { color: var(--green); font-weight: 600; }
   .plan-title { margin: 0 0 10px; font-size: 18px; }
-  .plan-title.bench { color: var(--bench); }
-  .plan-title.squat { color: var(--squat); }
-  .plan-title.dead  { color: var(--dead); }
+  .plan-title.bench { color: var(--bench); } .plan-title.squat { color: var(--squat); } .plan-title.dead { color: var(--dead); }
 
-  .section-title {
-    margin: 16px 0 8px;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: .7px;
-    color: var(--muted);
-    font-weight: 700;
-  }
+  .section-title { margin: 16px 0 8px; font-size: 11px; text-transform: uppercase; letter-spacing: .7px; color: var(--muted); font-weight: 700; }
   .section-title:first-of-type { margin-top: 0; }
 
-  .sets {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .set-row {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 9px 12px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--card2);
-    color: var(--text);
-    font: inherit;
-    font-size: 15px;
-    cursor: pointer;
-    text-align: left;
-    transition: background .12s, border-color .12s;
-  }
+  .sets { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  .set-row { width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--card2); color: var(--text); font: inherit; font-size: 15px; cursor: pointer; text-align: left; transition: background .12s, border-color .12s; }
   .set-row:active { background: #2c3340; }
-
-  .set-check {
-    flex: 0 0 22px;
-    width: 22px; height: 22px;
-    border-radius: 50%;
-    border: 1.5px solid var(--border);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 13px; font-weight: 700;
-    color: transparent;
-    background: transparent;
-    transition: background .12s, border-color .12s, color .12s;
-  }
+  .set-check { flex: 0 0 22px; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: transparent; background: transparent; transition: background .12s, border-color .12s, color .12s; }
   .set-num { color: var(--muted); font-size: 13px; flex: 0 0 auto; min-width: 20px; }
   .set-text { flex: 1; }
-
-  .set-row.done {
-    border-color: rgba(46,204,113,.5);
-    background: rgba(46,204,113,.10);
-  }
-  .set-row.done .set-check {
-    background: var(--green);
-    border-color: var(--green);
-    color: #fff;
-  }
+  .set-row.done { border-color: rgba(46,204,113,.5); background: rgba(46,204,113,.10); }
+  .set-row.done .set-check { background: var(--green); border-color: var(--green); color: #fff; }
   .set-row.done .set-text { color: var(--muted); }
 
-  /* Подсобка */
   .acc-list { display: flex; flex-direction: column; gap: 4px; }
-  .acc-item {
-    display: flex; align-items: center; gap: 10px;
-    padding: 8px 12px;
-    border-radius: 10px;
-    background: var(--card2);
-    border: 1px solid var(--border);
-  }
+  .acc-item { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 10px; background: var(--card2); border: 1px solid var(--border); }
   .acc-name { flex: 1; font-size: 14px; }
   .acc-sets { display: flex; gap: 5px; flex: 0 0 auto; }
-  .acc-set {
-    width: 30px; height: 30px;
-    border-radius: 50%;
-    border: 1.5px solid var(--border);
-    background: transparent;
-    color: var(--muted);
-    font: inherit; font-size: 12px; font-weight: 700;
-    cursor: pointer;
-    padding: 0;
-    transition: background .12s, border-color .12s, color .12s;
-  }
+  .acc-set { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--border); background: transparent; color: var(--muted); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; padding: 0; transition: background .12s, border-color .12s, color .12s; }
   .acc-set:active { background: #2c3340; }
-  .acc-set.done {
-    background: var(--green);
-    border-color: var(--green);
-    color: #fff;
-  }
+  .acc-set.done { background: var(--green); border-color: var(--green); color: #fff; }
 
-  .bulk-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-top: 14px;
-  }
-  .bulk-btn {
-    padding: 9px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--card2);
-    color: var(--text);
-    font: inherit;
-    font-size: 13px;
-    cursor: pointer;
-  }
+  .bulk-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+  .bulk-btn { padding: 9px; border-radius: 10px; border: 1px solid var(--border); background: var(--card2); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
   .bulk-btn:active { background: #2c3340; }
 
   .actions { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
-  .primary {
-    width: 100%; padding: 14px; border-radius: 12px; border: none;
-    background: var(--accent); color: #fff; font: inherit;
-    font-weight: 600; font-size: 15px; cursor: pointer;
-  }
+  .primary { width: 100%; padding: 14px; border-radius: 12px; border: none; background: var(--accent); color: #fff; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; }
   .primary:active { filter: brightness(.9); }
-  .danger {
-    width: 100%; padding: 12px; border-radius: 12px;
-    border: 1px solid rgba(255,92,92,.45); background: rgba(255,92,92,.12);
-    color: var(--red); font: inherit; font-weight: 600; font-size: 14px; cursor: pointer;
-  }
+  .danger { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid rgba(255,92,92,.45); background: rgba(255,92,92,.12); color: var(--red); font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; }
   .danger:active { background: rgba(255,92,92,.22); }
 
-  dialog {
-    background: var(--card); color: var(--text);
-    border: 1px solid var(--border); border-radius: 16px;
-    padding: 0; width: min(92vw, 440px);
-  }
+  dialog { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 16px; padding: 0; width: min(92vw, 440px); }
   dialog::backdrop { background: rgba(0,0,0,.6); }
   dialog form { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
   dialog h3 { margin: 0 0 4px; font-size: 18px; }
   dialog label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
-  dialog input {
-    background: var(--card2); border: 1px solid var(--border); color: var(--text);
-    padding: 10px 12px; border-radius: 10px; font: inherit; font-size: 15px; width: 100%;
-  }
+  dialog input { background: var(--card2); border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 10px; font: inherit; font-size: 15px; width: 100%; }
   dialog .hint { font-size: 12px; color: var(--muted); margin: 0; line-height: 1.4; }
   .dialog-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
-  .dialog-actions button {
-    padding: 12px; border-radius: 10px;
-    border: 1px solid var(--border); background: var(--card2);
-    color: var(--text); font: inherit; font-size: 15px; cursor: pointer;
-  }
-  .dialog-actions button.primary {
-    background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600;
-  }
-  .dialog-actions button.danger {
-    background: rgba(255,92,92,.18); border-color: rgba(255,92,92,.5);
-    color: var(--red); font-weight: 600;
-  }
+  .dialog-actions button { padding: 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--card2); color: var(--text); font: inherit; font-size: 15px; cursor: pointer; }
+  .dialog-actions button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .dialog-actions button.danger { background: rgba(255,92,92,.18); border-color: rgba(255,92,92,.5); color: var(--red); font-weight: 600; }
+
+  #syncStatus { position: fixed; bottom: 16px; right: 16px; background: var(--card); border: 1px solid var(--border); padding: 8px 12px; border-radius: 20px; font-size: 12px; color: var(--muted); box-shadow: 0 4px 12px rgba(0,0,0,.3); transition: opacity 0.3s; opacity: 0; pointer-events: none; z-index: 1000; }
+  #syncStatus.show { opacity: 1; }
+  #syncStatus.ok { color: var(--green); border-color: var(--green); }
+  #syncStatus.err { color: var(--red); border-color: var(--red); }
 
   @media (max-width: 380px) {
-    .day { padding: 6px 1px; min-height: 78px; }
-    .day .dnum { font-size: 16px; }
-    .day .dow { font-size: 9px; }
-    .day .dmon { font-size: 8px; }
-    .badge-partial { font-size: 8px; padding: 0 3px; min-width: 18px; }
-    .acc-set { width: 27px; height: 27px; font-size: 11px; }
-    .acc-name { font-size: 13px; }
+    .day { padding: 6px 1px; min-height: 78px; } .day .dnum { font-size: 16px; } .day .dow { font-size: 9px; } .day .dmon { font-size: 8px; }
+    .badge-partial { font-size: 8px; padding: 0 3px; min-width: 18px; } .acc-set { width: 27px; height: 27px; font-size: 11px; } .acc-name { font-size: 13px; }
   }
 </style>
 </head>
@@ -282,6 +111,7 @@
   <button id="prevWeek" aria-label="Предыдущая неделя">‹</button>
   <div class="week-label" id="weekLabel"></div>
   <button id="nextWeek" aria-label="Следующая неделя">›</button>
+  <button class="icon-btn" id="openSettings" title="Настройки синхронизации">⚙️</button>
 </header>
 
 <div class="days" id="days"></div>
@@ -293,32 +123,17 @@
   <button class="danger" id="clearCalendar">Очистить календарь</button>
 </div>
 
+<div id="syncStatus">Синхронизация...</div>
+
 <dialog id="tplDialog">
   <form method="dialog" id="tplForm">
     <h3>Заполнить по шаблону</h3>
-    <label>Стартовая неделя
-      <input type="number" id="tplStartWeek" min="1" step="1" inputmode="numeric">
-    </label>
-    <label>Стартовый вес — жим, кг
-      <input type="number" id="tplBench" min="0" step="2.5" inputmode="decimal">
-    </label>
-    <label>Стартовый вес — присед, кг
-      <input type="number" id="tplSquat" min="0" step="2.5" inputmode="decimal">
-    </label>
-    <label>Стартовый вес — тяга, кг
-      <input type="number" id="tplDead" min="0" step="2.5" inputmode="decimal">
-    </label>
-    <p class="hint">
-      Неделя 1 — это 05.10–11.10. Заполнять можно любые недели, включая прошедшие.<br>
-      <b>Жим</b> (Пн и Пт, 17 недель): недели 1–5 — ×5, 6–9 — ×4, 10–13 — ×3, 14–17 — ×2.<br>
-      <b>Присед</b> (каждую 2-ю среду с 1-й недели, 9 сессий): 3×5, 3×4, 3×3, шаг +7,5 кг.<br>
-      <b>Тяга</b> (каждую 2-ю среду со 2-й недели, 8 сессий, пирамида из 12 подходов): x, +4% в неделю, вес каждого подхода округляется вверх до 2,5 кг.<br>
-      В каждый день также добавляется блок подсобки (3 подхода на упражнение). Статус «выполнено» — на каждый подход отдельно.
-    </p>
-    <div class="dialog-actions">
-      <button type="button" id="tplCancel">Отмена</button>
-      <button type="submit" class="primary" id="tplApply">Заполнить</button>
-    </div>
+    <label>Стартовая неделя<input type="number" id="tplStartWeek" min="1" step="1" inputmode="numeric"></label>
+    <label>Стартовый вес — жим, кг<input type="number" id="tplBench" min="0" step="2.5" inputmode="decimal"></label>
+    <label>Стартовый вес — присед, кг<input type="number" id="tplSquat" min="0" step="2.5" inputmode="decimal"></label>
+    <label>Стартовый вес — тяга, кг<input type="number" id="tplDead" min="0" step="2.5" inputmode="decimal"></label>
+    <p class="hint">Неделя 1 — это 05.10–11.10.<br><b>Жим</b> (Пн/Пт): 17 недель (5×5, 4×4, 3×3, 2×2).<br><b>Присед</b> (Ср): 9 сессий.<br><b>Тяга</b> (Ср): 8 сессий (пирамида).<br>Добавляется подсобка (3 подхода).</p>
+    <div class="dialog-actions"><button type="button" id="tplCancel">Отмена</button><button type="submit" class="primary">Заполнить</button></div>
   </form>
 </dialog>
 
@@ -326,9 +141,22 @@
   <form method="dialog" id="clearForm">
     <h3>Очистить календарь?</h3>
     <p class="hint">Все запланированные и выполненные тренировки будут удалены без возможности восстановления.</p>
+    <div class="dialog-actions"><button type="button" id="clearCancel">Отмена</button><button type="submit" class="danger">Очистить</button></div>
+  </form>
+</dialog>
+
+<dialog id="settingsDialog">
+  <form method="dialog" id="settingsForm">
+    <h3>Облачная синхронизация</h3>
+    <p class="hint">Вставьте данные вашего GitHub Gist. Они сохранятся только в этом браузере.</p>
+    <label>Gist ID<input type="text" id="cfgGistId" placeholder="Например: a1b2c3d4e5f6"></label>
+    <label>Токен доступа (Token)<input type="password" id="cfgToken" placeholder="ghp_..."></label>
+    <div class="dialog-actions" style="grid-template-columns: 1fr;">
+       <button type="button" id="btnForceDownload" class="bulk-btn">⬇️ Принудительно скачать из облака</button>
+    </div>
     <div class="dialog-actions">
-      <button type="button" id="clearCancel">Отмена</button>
-      <button type="submit" class="danger" id="clearConfirm">Очистить</button>
+      <button type="button" id="settingsCancel">Отмена</button>
+      <button type="submit" class="primary">Сохранить</button>
     </div>
   </form>
 </dialog>
@@ -338,6 +166,9 @@
   'use strict';
 
   const STORAGE_KEY = 'trainingCalendar.v2';
+  const CFG_GIST_ID = 'trainingCalendar_gistId';
+  const CFG_TOKEN = 'trainingCalendar_token';
+  
   const DAY_NAMES = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
   const MONTHS = ['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
 
@@ -347,49 +178,100 @@
   while (2 * DEADLIFT_SESSIONS + 1 < PROGRAM_WEEKS) DEADLIFT_SESSIONS++;
 
   function roundUp25(w) { return Math.ceil(w / 2.5 - 1e-9) * 2.5; }
-  function fixedStartMonday() {
-    const y = new Date().getFullYear();
-    return new Date(y, 9, 5);
-  }
+  function fixedStartMonday() { const y = new Date().getFullYear(); return new Date(y, 9, 5); }
   const START_MONDAY = fixedStartMonday();
 
-  let state = {
-    days: {},
-    template: { bench: 100, squat: 100, deadlift: 100 }
-  };
+  let state = { days: {}, template: { bench: 100, squat: 100, deadlift: 100 } };
   let currentWeek = 1;
   let selectedDate = null;
+  let saveTimer = null;
 
-  /* ---------- даты ---------- */
-  function toISO(d) {
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    return y + '-' + m + '-' + day;
-  }
-  function fromISO(s) {
-    const p = s.split('-').map(Number);
-    return new Date(p[0], p[1] - 1, p[2]);
-  }
-  function addDays(d, n) {
-    const r = new Date(d);
-    r.setDate(r.getDate() + n);
-    return r;
-  }
-  function startOfDay(d) {
-    const x = new Date(d);
-    x.setHours(0, 0, 0, 0);
-    return x;
-  }
-  function fmtDate(d) {
-    return String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0');
-  }
-  function fmtW(w) {
-    const r = Math.round(w * 10) / 10;
-    return Number.isInteger(r) ? String(r) : r.toFixed(1).replace(/\.0$/, '');
+  /* ---------- СИНХРОНИЗАЦИЯ ---------- */
+  function getConfig() {
+    return {
+      gistId: localStorage.getItem(CFG_GIST_ID),
+      token: localStorage.getItem(CFG_TOKEN)
+    };
   }
 
-  /* ---------- хранилище + миграция ---------- */
+  function showStatus(text, type) {
+    const el = document.getElementById('syncStatus');
+    el.textContent = text;
+    el.className = 'show ' + (type || '');
+    if (text) {
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => { el.className = ''; }, 3000);
+    }
+  }
+
+  async function pullFromGist(isManual = false) {
+    const cfg = getConfig();
+    if (!cfg.gistId || !cfg.token) {
+      if (isManual) alert('Сначала заполните Gist ID и Токен в настройках.');
+      return;
+    }
+    showStatus('Скачиваем данные...', '');
+    try {
+      const res = await fetch(`https://api.github.com/gists/${cfg.gistId}`, {
+        headers: { 'Authorization': `Bearer ${cfg.token}` }
+      });
+      if (!res.ok) throw new Error('Ошибка сети или неверный токен');
+      const data = await res.json();
+      const content = data.files['training-progress.json'].content;
+      const remote = JSON.parse(content);
+      
+      if (remote && remote.days && Object.keys(remote.days).length > 0) {
+        if (isManual || !state.days || Object.keys(state.days).length === 0) {
+           state = remote;
+           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+           render();
+           showStatus('Данные загружены из облака', 'ok');
+        } else {
+           // Если локальные данные есть, а в облаке пусто, возможно, мы первые.
+           pushToGist(); 
+        }
+      }
+    } catch (e) {
+      console.error(e);
+      if (isManual) alert('Ошибка при скачивании: ' + e.message);
+      showStatus('Ошибка синхронизации', 'err');
+    }
+  }
+
+  async function pushToGist() {
+    const cfg = getConfig();
+    if (!cfg.gistId || !cfg.token) return; // Работаем офлайн
+
+    showStatus('Сохраняем в облако...', '');
+    try {
+      const res = await fetch(`https://api.github.com/gists/${cfg.gistId}`, {
+        method: 'PATCH',
+        headers: {
+          'Authorization': `Bearer ${cfg.token}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          files: { 'training-progress.json': { content: JSON.stringify(state) } }
+        })
+      });
+      if (!res.ok) throw new Error('Не удалось сохранить');
+      showStatus('Сохранено в облако', 'ok');
+    } catch (e) {
+      console.error(e);
+      showStatus('Ошибка сохранения', 'err');
+    }
+  }
+
+  function saveState() {
+    // 1. Мгновенно сохраняем локально (на случай потери связи)
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    
+    // 2. Отправляем в облако с задержкой (чтобы не спамить API при каждом клике)
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(pushToGist, 2000);
+  }
+
+  /* ---------- ЛОКАЛЬНАЯ ЛОГИКА ---------- */
   function migrateDays() {
     let changed = false;
     for (const iso in state.days) {
@@ -397,226 +279,101 @@
       if (!rec || !rec.plan || !Array.isArray(rec.plan.sets)) continue;
       const legacy = rec.status;
       for (const s of rec.plan.sets) {
-        if (typeof s.done !== 'boolean') {
-          s.done = (legacy === 'done');
-          changed = true;
-        }
+        if (typeof s.done !== 'boolean') { s.done = (legacy === 'done'); changed = true; }
       }
       if (rec.status !== undefined) { delete rec.status; changed = true; }
     }
     return changed;
   }
-  function loadState() {
+
+  function loadLocalState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const p = JSON.parse(raw);
-        if (p && typeof p === 'object') {
-          if (p.days && typeof p.days === 'object') state.days = p.days;
+        if (p) {
+          if (p.days) state.days = p.days;
           if (p.template) state.template = Object.assign(state.template, p.template);
         }
       }
     } catch (e) { console.warn('load failed', e); }
     if (migrateDays()) saveState();
   }
-  function saveState() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
-    catch (e) { console.warn('save failed', e); }
-  }
 
-  /* ---------- недели ---------- */
-  function weekMonday(weekNum) {
-    return addDays(START_MONDAY, (weekNum - 1) * 7);
-  }
-  function weekOfDate(d) {
-    const mon = startOfDay(d);
-    const dow = (mon.getDay() + 6) % 7;
-    const monday = addDays(mon, -dow);
-    const diff = Math.round((monday.getTime() - START_MONDAY.getTime()) / 86400000);
-    return Math.floor(diff / 7) + 1;
-  }
-  function isoInWeek(iso, weekNum) {
-    const mon = weekMonday(weekNum);
-    const sun = addDays(mon, 6);
-    const d = fromISO(iso);
-    return d.getTime() >= mon.getTime() && d.getTime() <= sun.getTime();
-  }
+  function toISO(d) { const y = d.getFullYear(); const m = String(d.getMonth() + 1).padStart(2, '0'); const day = String(d.getDate()).padStart(2, '0'); return y + '-' + m + '-' + day; }
+  function fromISO(s) { const p = s.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); }
+  function addDays(d, n) { const r = new Date(d); r.setDate(r.getDate() + n); return r; }
+  function startOfDay(d) { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; }
+  function fmtDate(d) { return String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0'); }
+  function fmtW(w) { const r = Math.round(w * 10) / 10; return Number.isInteger(r) ? String(r) : r.toFixed(1).replace(/\.0$/, ''); }
 
-  /* ---------- логика плана ---------- */
-  function titleKey(t) {
-    if (t === 'Жим') return 'bench';
-    if (t === 'Присед') return 'squat';
-    if (t === 'Тяга') return 'dead';
-    return 'bench';
-  }
+  function weekMonday(w) { return addDays(START_MONDAY, (w - 1) * 7); }
+  function weekOfDate(d) { const mon = startOfDay(d); const dow = (mon.getDay() + 6) % 7; const monday = addDays(mon, -dow); const diff = Math.round((monday.getTime() - START_MONDAY.getTime()) / 86400000); return Math.floor(diff / 7) + 1; }
+  function isoInWeek(iso, w) { const mon = weekMonday(w); const sun = addDays(mon, 6); const d = fromISO(iso); return d.getTime() >= mon.getTime() && d.getTime() <= sun.getTime(); }
 
-  function benchSets(programWeek, sw) {
-    if (programWeek >= 1 && programWeek <= 5) {
-      const ww = sw + 2.5 * (programWeek - 1);
-      return [
-        { weight: ww - 10, reps: 5 }, { weight: ww, reps: 5 },
-        { weight: ww, reps: 5 }, { weight: ww, reps: 5 },
-        { weight: ww - 10, reps: 5 }
-      ];
-    }
-    if (programWeek >= 6 && programWeek <= 9) {
-      const ww = sw + 7.5 + 2.5 * (programWeek - 6);
-      return [
-        { weight: ww - 10, reps: 4 }, { weight: ww, reps: 4 },
-        { weight: ww, reps: 4 }, { weight: ww, reps: 4 },
-        { weight: ww - 10, reps: 4 }
-      ];
-    }
-    if (programWeek >= 10 && programWeek <= 13) {
-      const ww = sw + 12.5 + 2.5 * (programWeek - 10);
-      return [
-        { weight: ww - 10, reps: 3 }, { weight: ww, reps: 3 },
-        { weight: ww, reps: 3 }, { weight: ww, reps: 3 },
-        { weight: ww - 10, reps: 3 }
-      ];
-    }
-    if (programWeek >= 14 && programWeek <= 17) {
-      const ww = sw + 17.5 + 2.5 * (programWeek - 14);
-      return [
-        { weight: ww - 10, reps: 2 }, { weight: ww, reps: 2 },
-        { weight: ww, reps: 2 }, { weight: ww, reps: 2 },
-        { weight: ww - 10, reps: 2 }
-      ];
-    }
+  function titleKey(t) { if (t === 'Жим') return 'bench'; if (t === 'Присед') return 'squat'; if (t === 'Тяга') return 'dead'; return 'bench'; }
+
+  function benchSets(pw, sw) {
+    if (pw >= 1 && pw <= 5) { const ww = sw + 2.5 * (pw - 1); return [{weight:ww-10,reps:5},{weight:ww,reps:5},{weight:ww,reps:5},{weight:ww,reps:5},{weight:ww-10,reps:5}]; }
+    if (pw >= 6 && pw <= 9) { const ww = sw + 7.5 + 2.5 * (pw - 6); return [{weight:ww-10,reps:4},{weight:ww,reps:4},{weight:ww,reps:4},{weight:ww,reps:4},{weight:ww-10,reps:4}]; }
+    if (pw >= 10 && pw <= 13) { const ww = sw + 12.5 + 2.5 * (pw - 10); return [{weight:ww-10,reps:3},{weight:ww,reps:3},{weight:ww,reps:3},{weight:ww,reps:3},{weight:ww-10,reps:3}]; }
+    if (pw >= 14 && pw <= 17) { const ww = sw + 17.5 + 2.5 * (pw - 14); return [{weight:ww-10,reps:2},{weight:ww,reps:2},{weight:ww,reps:2},{weight:ww,reps:2},{weight:ww-10,reps:2}]; }
     return null;
   }
 
-  function squatSets(sessionNum, sw) {
-    if (sessionNum < 1 || sessionNum > SQUAT_SESSIONS) return null;
+  function squatSets(n, sw) {
+    if (n < 1 || n > SQUAT_SESSIONS) return null;
     let ww, reps;
-    if (sessionNum <= 3) { reps = 5; ww = sw + 7.5 * (sessionNum - 1); }
-    else if (sessionNum <= 6) { reps = 4; ww = sw + 15 + 7.5 * (sessionNum - 4); }
-    else { reps = 3; ww = sw + 30 + 7.5 * (sessionNum - 7); }
-    return [
-      { weight: ww - 10, reps: reps }, { weight: ww, reps: reps },
-      { weight: ww, reps: reps }, { weight: ww, reps: reps },
-      { weight: ww - 10, reps: reps }
-    ];
+    if (n <= 3) { reps = 5; ww = sw + 7.5 * (n - 1); }
+    else if (n <= 6) { reps = 4; ww = sw + 15 + 7.5 * (n - 4); }
+    else { reps = 3; ww = sw + 30 + 7.5 * (n - 7); }
+    return [{weight:ww-10,reps:reps},{weight:ww,reps:reps},{weight:ww,reps:reps},{weight:ww,reps:reps},{weight:ww-10,reps:reps}];
   }
 
-  const DEAD_COEFS = [
-    [0.5, 8], [0.66, 6], [0.83, 5], [0.875, 4], [0.92, 3], [0.95, 2],
-    [1.0, 2], [0.95, 3], [0.92, 4], [0.875, 5], [0.83, 6], [0.66, 8]
-  ];
-  function deadliftSets(sessionNum, startX) {
-    if (sessionNum < 1 || sessionNum > DEADLIFT_SESSIONS) return null;
-    const x = startX * Math.pow(1.04, sessionNum - 1);
-    return DEAD_COEFS.map(([coef, reps]) => ({
-      weight: roundUp25(coef * x),
-      reps: reps
-    }));
+  const DEAD_COEFS = [[0.5,8],[0.66,6],[0.83,5],[0.875,4],[0.92,3],[0.95,2],[1.0,2],[0.95,3],[0.92,4],[0.875,5],[0.83,6],[0.66,8]];
+  function deadliftSets(n, startX) {
+    if (n < 1 || n > DEADLIFT_SESSIONS) return null;
+    const x = startX * Math.pow(1.04, n - 1);
+    return DEAD_COEFS.map(([coef, reps]) => ({ weight: roundUp25(coef * x), reps }));
   }
 
-  /* ---------- подсобка: пресеты по типу дня ---------- */
   const ACCESSORY_PRESETS = {
-    benchMon: [
-      'Верх груди',
-      'Передняя дельта',
-      'Средняя дельта',
-      'Трицепс',
-      'Бицепс',
-      'Пресс'
-    ],
-    benchFri: [
-      'Жим стоя/сидя',
-      'Трицепс',
-      'Передняя дельта',
-      'Бицепс',
-      'Пресс'
-    ],
-    squat: [
-      'Квадрицепс (базовое)',
-      'Наклоны стоя',
-      'Квадрицепс (изолированное)',
-      'Сведения бёдер',
-      'Икры',
-      'Пресс'
-    ],
-    deadlift: [
-      'Верх спины',
-      'Бицепс бедра',
-      'Горизонтальные тяги',
-      'Хват',
-      'Пресс'
-    ]
+    benchMon: ['Верх груди', 'Передняя дельта', 'Средняя дельта', 'Трицепс', 'Бицепс', 'Пресс'],
+    benchFri: ['Жим стоя/сидя', 'Трицепс', 'Передняя дельта', 'Бицепс', 'Пресс'],
+    squat: ['Квадрицепс (базовое)', 'Наклоны стоя', 'Квадрицепс (изолированное)', 'Сведения бёдер', 'Икры', 'Пресс'],
+    deadlift: ['Верх спины', 'Бицепс бедра', 'Горизонтальные тяги', 'Хват', 'Пресс']
   };
-  const ACCESSORY_SETS_PER_EX = 3;
-
-  function makeAccessory(names) {
-    return names.map(name => {
-      const sets = [];
-      for (let i = 0; i < ACCESSORY_SETS_PER_EX; i++) sets.push({ done: false });
-      return { name, sets };
-    });
-  }
-
-  function withPlannedFlag(sets) {
-    return sets.map(s => ({ weight: s.weight, reps: s.reps, done: false }));
-  }
+  function makeAccessory(names) { return names.map(name => ({ name, sets: [{done:false},{done:false},{done:false}] })); }
+  function withPlannedFlag(sets) { return sets.map(s => ({ weight: s.weight, reps: s.reps, done: false })); }
 
   function fillTemplate(startWeek, benchStart, squatStart, deadStart) {
-    // Жим: понедельник (offset 0) и пятница (offset 4)
     for (let pw = 1; pw <= PROGRAM_WEEKS; pw++) {
-      const sets = benchSets(pw, benchStart);
-      if (!sets) continue;
-      const calWeek = startWeek + pw - 1;
-      const mon = weekMonday(calWeek);
+      const sets = benchSets(pw, benchStart); if (!sets) continue;
+      const mon = weekMonday(startWeek + pw - 1);
       for (const off of [0, 4]) {
         const iso = toISO(addDays(mon, off));
-        const accKey = off === 0 ? 'benchMon' : 'benchFri';
-        state.days[iso] = {
-          plan: { title: 'Жим', sets: withPlannedFlag(sets) },
-          accessory: makeAccessory(ACCESSORY_PRESETS[accKey])
-        };
+        state.days[iso] = { plan: { title: 'Жим', sets: withPlannedFlag(sets) }, accessory: makeAccessory(ACCESSORY_PRESETS[off === 0 ? 'benchMon' : 'benchFri']) };
       }
     }
-    // Присед: среды, смещения 0, 2, 4, ...
     for (let n = 1; n <= SQUAT_SESSIONS; n++) {
-      const sets = squatSets(n, squatStart);
-      if (!sets) continue;
-      const calWeek = startWeek + 2 * (n - 1);
-      const mon = weekMonday(calWeek);
-      const iso = toISO(addDays(mon, 2));
-      state.days[iso] = {
-        plan: { title: 'Присед', sets: withPlannedFlag(sets) },
-        accessory: makeAccessory(ACCESSORY_PRESETS.squat)
-      };
+      const sets = squatSets(n, squatStart); if (!sets) continue;
+      const iso = toISO(addDays(weekMonday(startWeek + 2 * (n - 1)), 2));
+      state.days[iso] = { plan: { title: 'Присед', sets: withPlannedFlag(sets) }, accessory: makeAccessory(ACCESSORY_PRESETS.squat) };
     }
-    // Тяга: среды, смещения 1, 3, 5, ...
     for (let n = 1; n <= DEADLIFT_SESSIONS; n++) {
-      const sets = deadliftSets(n, deadStart);
-      if (!sets) continue;
-      const calWeek = startWeek + 2 * (n - 1) + 1;
-      const mon = weekMonday(calWeek);
-      const iso = toISO(addDays(mon, 2));
-      state.days[iso] = {
-        plan: { title: 'Тяга', sets: withPlannedFlag(sets) },
-        accessory: makeAccessory(ACCESSORY_PRESETS.deadlift)
-      };
+      const sets = deadliftSets(n, deadStart); if (!sets) continue;
+      const iso = toISO(addDays(weekMonday(startWeek + 2 * (n - 1) + 1), 2));
+      state.days[iso] = { plan: { title: 'Тяга', sets: withPlannedFlag(sets) }, accessory: makeAccessory(ACCESSORY_PRESETS.deadlift) };
     }
   }
 
-  /* ---------- счётчики ---------- */
   function countDay(rec) {
     let total = 0, done = 0;
-    if (rec && rec.plan && Array.isArray(rec.plan.sets)) {
-      for (const s of rec.plan.sets) { total++; if (s.done) done++; }
-    }
-    if (rec && Array.isArray(rec.accessory)) {
-      for (const a of rec.accessory) {
-        if (!Array.isArray(a.sets)) continue;
-        for (const s of a.sets) { total++; if (s.done) done++; }
-      }
-    }
+    if (rec && rec.plan && Array.isArray(rec.plan.sets)) { for (const s of rec.plan.sets) { total++; if (s.done) done++; } }
+    if (rec && Array.isArray(rec.accessory)) { for (const a of rec.accessory) { if (!Array.isArray(a.sets)) continue; for (const s of a.sets) { total++; if (s.done) done++; } } }
     return { total, done };
   }
 
-  /* ---------- отрисовка ---------- */
   const $weekLabel = document.getElementById('weekLabel');
   const $prev = document.getElementById('prevWeek');
   const $next = document.getElementById('nextWeek');
@@ -627,23 +384,16 @@
     if (!rec || !rec.plan) return '';
     const { total, done } = countDay(rec);
     if (total === 0) return '';
-    if (done === 0) {
-      const key = titleKey(rec.plan.title);
-      return '<span class="badge badge-' + key + '">' + rec.plan.title.charAt(0) + '</span>';
-    }
-    if (done === total) {
-      return '<span class="badge badge-done">✓</span>';
-    }
+    if (done === 0) return '<span class="badge badge-' + titleKey(rec.plan.title) + '">' + rec.plan.title.charAt(0) + '</span>';
+    if (done === total) return '<span class="badge badge-done">✓</span>';
     return '<span class="badge badge-partial">' + done + '/' + total + '</span>';
   }
 
   function render() {
     const mon = weekMonday(currentWeek);
     const sun = addDays(mon, 6);
-    $weekLabel.innerHTML = 'Неделя ' + currentWeek +
-      '<small>' + fmtDate(mon) + ' – ' + fmtDate(sun) + '</small>';
+    $weekLabel.innerHTML = 'Неделя ' + currentWeek + '<small>' + fmtDate(mon) + ' – ' + fmtDate(sun) + '</small>';
     $prev.disabled = currentWeek <= 1;
-
     const todayISO = toISO(new Date());
     const todayTime = startOfDay(new Date()).getTime();
     $days.innerHTML = '';
@@ -653,36 +403,22 @@
       const iso = toISO(d);
       const rec = state.days[iso];
       const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'day';
-      btn.setAttribute('data-iso', iso);
+      btn.type = 'button'; btn.className = 'day'; btn.setAttribute('data-iso', iso);
       if (iso === selectedDate) btn.classList.add('selected');
       if (iso === todayISO) btn.classList.add('today');
       if (startOfDay(d).getTime() < todayTime) btn.classList.add('past');
       if (rec && rec.plan) btn.classList.add('has-plan');
 
-      btn.innerHTML =
-        '<div class="dow">' + DAY_NAMES[i] + '</div>' +
-        '<div class="dnum">' + d.getDate() + '</div>' +
-        '<div class="dmon">' + MONTHS[d.getMonth()] + '</div>' +
-        '<div class="mark">' + buildBadgeHTML(rec) + '</div>';
-
-      btn.addEventListener('click', () => {
-        selectedDate = (selectedDate === iso) ? null : iso;
-        render();
-      });
+      btn.innerHTML = '<div class="dow">' + DAY_NAMES[i] + '</div><div class="dnum">' + d.getDate() + '</div><div class="dmon">' + MONTHS[d.getMonth()] + '</div><div class="mark">' + buildBadgeHTML(rec) + '</div>';
+      btn.addEventListener('click', () => { selectedDate = (selectedDate === iso) ? null : iso; render(); });
       $days.appendChild(btn);
     }
-
     renderDetail();
   }
 
   function updateDayBadge(iso) {
     const dayBtn = $days.querySelector('.day[data-iso="' + iso + '"]');
-    if (!dayBtn) return;
-    const rec = state.days[iso];
-    const mark = dayBtn.querySelector('.mark');
-    if (mark) mark.innerHTML = buildBadgeHTML(rec);
+    if (dayBtn) { const mark = dayBtn.querySelector('.mark'); if (mark) mark.innerHTML = buildBadgeHTML(state.days[iso]); }
   }
 
   function updateProgress() {
@@ -690,223 +426,150 @@
     if (!rec) return;
     const { total, done } = countDay(rec);
     const prog = $detail.querySelector('.progress');
-    if (prog) {
-      prog.textContent = done + ' / ' + total;
-      prog.classList.toggle('all-done', done === total && total > 0);
-    }
+    if (prog) { prog.textContent = done + ' / ' + total; prog.classList.toggle('all-done', done === total && total > 0); }
   }
 
   function renderDetail() {
-    if (!selectedDate) {
-      $detail.innerHTML = '<div class="empty">Выберите день, чтобы увидеть план тренировки</div>';
-      return;
-    }
+    if (!selectedDate) { $detail.innerHTML = '<div class="empty">Выберите день, чтобы увидеть план тренировки</div>'; return; }
     const d = fromISO(selectedDate);
     const rec = state.days[selectedDate];
     const dow = DAY_NAMES[(d.getDay() + 6) % 7];
 
     if (!rec || !rec.plan || !Array.isArray(rec.plan.sets)) {
-      $detail.innerHTML =
-        '<div class="detail-head"><span>' + dow + ', ' + fmtDate(d) + '</span></div>' +
-        '<div class="empty">Тренировка не запланирована</div>';
+      $detail.innerHTML = '<div class="detail-head"><span>' + dow + ', ' + fmtDate(d) + '</span></div><div class="empty">Тренировка не запланирована</div>';
       return;
     }
 
     const { total, done } = countDay(rec);
-    const key = titleKey(rec.plan.title);
-    const progClass = (done === total && total > 0) ? 'progress all-done' : 'progress';
-
-    let html =
-      '<div class="detail-head">' +
-        '<span>' + dow + ', ' + fmtDate(d) + '</span>' +
-        '<span class="' + progClass + '">' + done + ' / ' + total + '</span>' +
-      '</div>';
-    html += '<h3 class="plan-title ' + key + '">' + rec.plan.title + '</h3>';
-    html += '<div class="section-title">Основное</div>';
-    html += '<ul class="sets">';
+    let html = '<div class="detail-head"><span>' + dow + ', ' + fmtDate(d) + '</span><span class="progress ' + (done === total && total > 0 ? 'all-done' : '') + '">' + done + ' / ' + total + '</span></div>';
+    html += '<h3 class="plan-title ' + titleKey(rec.plan.title) + '">' + rec.plan.title + '</h3>';
+    html += '<div class="section-title">Основное</div><ul class="sets">';
     rec.plan.sets.forEach((s, i) => {
-      const cls = s.done ? 'set-row done' : 'set-row';
-      html +=
-        '<li><button type="button" class="' + cls + '" data-section="main" data-idx="' + i + '">' +
-          '<span class="set-check">' + (s.done ? '✓' : '') + '</span>' +
-          '<span class="set-num">' + (i + 1) + '.</span>' +
-          '<span class="set-text">' + fmtW(s.weight) + ' кг × ' + s.reps + '</span>' +
-        '</button></li>';
+      html += '<li><button type="button" class="set-row ' + (s.done ? 'done' : '') + '" data-section="main" data-idx="' + i + '"><span class="set-check">' + (s.done ? '✓' : '') + '</span><span class="set-num">' + (i + 1) + '.</span><span class="set-text">' + fmtW(s.weight) + ' кг × ' + s.reps + '</span></button></li>';
     });
     html += '</ul>';
 
     if (Array.isArray(rec.accessory) && rec.accessory.length) {
-      html += '<div class="section-title">Подсобка</div>';
-      html += '<div class="acc-list">';
+      html += '<div class="section-title">Подсобка</div><div class="acc-list">';
       rec.accessory.forEach((a, ai) => {
-        html += '<div class="acc-item">' +
-          '<div class="acc-name">' + a.name + '</div>' +
-          '<div class="acc-sets">';
+        html += '<div class="acc-item"><div class="acc-name">' + a.name + '</div><div class="acc-sets">';
         a.sets.forEach((s, si) => {
-          html += '<button type="button" class="acc-set' + (s.done ? ' done' : '') + '" ' +
-            'data-section="acc" data-ai="' + ai + '" data-si="' + si + '">' + (si + 1) + '</button>';
+          html += '<button type="button" class="acc-set ' + (s.done ? 'done' : '') + '" data-section="acc" data-ai="' + ai + '" data-si="' + si + '">' + (si + 1) + '</button>';
         });
         html += '</div></div>';
       });
       html += '</div>';
     }
 
-    html +=
-      '<div class="bulk-actions">' +
-        '<button type="button" class="bulk-btn" data-action="all">Отметить всё</button>' +
-        '<button type="button" class="bulk-btn" data-action="none">Сбросить</button>' +
-      '</div>';
-
+    html += '<div class="bulk-actions"><button type="button" class="bulk-btn" data-action="all">Отметить всё</button><button type="button" class="bulk-btn" data-action="none">Сбросить</button></div>';
     $detail.innerHTML = html;
 
-    // Клики по основным подходам
     $detail.querySelectorAll('.set-row').forEach(btn => {
       btn.addEventListener('click', () => {
-        const idx = parseInt(btn.dataset.idx, 10);
-        const r = state.days[selectedDate];
+        const idx = parseInt(btn.dataset.idx, 10); const r = state.days[selectedDate];
         if (!r || !r.plan || !r.plan.sets[idx]) return;
-        const set = r.plan.sets[idx];
-        set.done = !set.done;
-        saveState();
-
-        btn.classList.toggle('done', set.done);
-        btn.querySelector('.set-check').textContent = set.done ? '✓' : '';
-
-        updateProgress();
-        updateDayBadge(selectedDate);
+        r.plan.sets[idx].done = !r.plan.sets[idx].done; saveState();
+        btn.classList.toggle('done', r.plan.sets[idx].done);
+        btn.querySelector('.set-check').textContent = r.plan.sets[idx].done ? '✓' : '';
+        updateProgress(); updateDayBadge(selectedDate);
       });
     });
 
-    // Клики по подходам подсобки
     $detail.querySelectorAll('.acc-set').forEach(btn => {
       btn.addEventListener('click', () => {
-        const ai = parseInt(btn.dataset.ai, 10);
-        const si = parseInt(btn.dataset.si, 10);
-        const r = state.days[selectedDate];
-        if (!r || !Array.isArray(r.accessory) || !r.accessory[ai]) return;
-        const set = r.accessory[ai].sets[si];
-        if (!set) return;
-        set.done = !set.done;
-        saveState();
-
+        const ai = parseInt(btn.dataset.ai, 10); const si = parseInt(btn.dataset.si, 10); const r = state.days[selectedDate];
+        if (!r || !Array.isArray(r.accessory) || !r.accessory[ai] || !r.accessory[ai].sets[si]) return;
+        const set = r.accessory[ai].sets[si]; set.done = !set.done; saveState();
         btn.classList.toggle('done', set.done);
-
-        updateProgress();
-        updateDayBadge(selectedDate);
+        updateProgress(); updateDayBadge(selectedDate);
       });
     });
 
-    // Массовые действия
     $detail.querySelectorAll('.bulk-btn').forEach(b => {
       b.addEventListener('click', () => {
-        const r = state.days[selectedDate];
-        if (!r) return;
+        const r = state.days[selectedDate]; if (!r) return;
         const target = b.dataset.action === 'all';
-        if (r.plan && Array.isArray(r.plan.sets)) {
-          r.plan.sets.forEach(s => { s.done = target; });
-        }
-        if (Array.isArray(r.accessory)) {
-          r.accessory.forEach(a => {
-            if (Array.isArray(a.sets)) a.sets.forEach(s => { s.done = target; });
-          });
-        }
-        saveState();
-        render();
+        if (r.plan && Array.isArray(r.plan.sets)) r.plan.sets.forEach(s => s.done = target);
+        if (Array.isArray(r.accessory)) r.accessory.forEach(a => { if (Array.isArray(a.sets)) a.sets.forEach(s => s.done = target); });
+        saveState(); render();
       });
     });
   }
 
-  /* ---------- навигация ---------- */
-  $prev.addEventListener('click', () => {
-    if (currentWeek > 1) { currentWeek--; onWeekChange(); }
-  });
+  $prev.addEventListener('click', () => { if (currentWeek > 1) { currentWeek--; onWeekChange(); } });
   $next.addEventListener('click', () => { currentWeek++; onWeekChange(); });
+  function onWeekChange() { if (!selectedDate || !isoInWeek(selectedDate, currentWeek)) selectedDate = toISO(weekMonday(currentWeek)); render(); }
 
-  function onWeekChange() {
-    if (!selectedDate || !isoInWeek(selectedDate, currentWeek)) {
-      selectedDate = toISO(weekMonday(currentWeek));
-    }
-    render();
-  }
-
-  /* ---------- диалог шаблона ---------- */
   const $dlg = document.getElementById('tplDialog');
-  const $form = document.getElementById('tplForm');
   const $sw = document.getElementById('tplStartWeek');
   const $bench = document.getElementById('tplBench');
   const $squat = document.getElementById('tplSquat');
   const $dead = document.getElementById('tplDead');
 
-  function openDialog(el) {
-    if (typeof el.showModal === 'function') el.showModal();
-    else el.setAttribute('open', '');
-  }
-  function closeDialog(el) {
-    if (typeof el.close === 'function') el.close();
-    else el.removeAttribute('open');
-  }
+  function openDialog(el) { if (typeof el.showModal === 'function') el.showModal(); else el.setAttribute('open', ''); }
+  function closeDialog(el) { if (typeof el.close === 'function') el.close(); else el.removeAttribute('open'); }
 
   document.getElementById('openTemplate').addEventListener('click', () => {
-    $sw.value = currentWeek;
-    $bench.value = state.template.bench;
-    $squat.value = state.template.squat;
-    $dead.value = state.template.deadlift;
+    $sw.value = currentWeek; $bench.value = state.template.bench; $squat.value = state.template.squat; $dead.value = state.template.deadlift;
     openDialog($dlg);
   });
   document.getElementById('tplCancel').addEventListener('click', () => closeDialog($dlg));
-
-  $form.addEventListener('submit', (e) => {
+  document.getElementById('tplForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const startWeek = Math.max(1, parseInt($sw.value, 10) || 1);
     const bench = parseFloat(String($bench.value).replace(',', '.'));
     const squat = parseFloat(String($squat.value).replace(',', '.'));
     const dead = parseFloat(String($dead.value).replace(',', '.'));
-
-    if (!isFinite(bench) || !isFinite(squat) || !isFinite(dead) ||
-        bench < 0 || squat < 0 || dead < 0) {
-      alert('Проверьте значения весов');
-      return;
-    }
-
-    state.template = { bench: bench, squat: squat, deadlift: dead };
-    fillTemplate(startWeek, bench, squat, dead);
-    saveState();
-    closeDialog($dlg);
-
-    currentWeek = startWeek;
-    selectedDate = toISO(weekMonday(startWeek));
-    render();
+    if (!isFinite(bench) || !isFinite(squat) || !isFinite(dead) || bench < 0 || squat < 0 || dead < 0) return alert('Проверьте значения');
+    state.template = { bench, squat, deadlift: dead };
+    fillTemplate(startWeek, bench, squat, dead); saveState(); closeDialog($dlg);
+    currentWeek = startWeek; selectedDate = toISO(weekMonday(startWeek)); render();
   });
 
-  /* ---------- очистка календаря ---------- */
   const $clearDialog = document.getElementById('clearDialog');
-  const $clearForm = document.getElementById('clearForm');
-
-  document.getElementById('clearCalendar').addEventListener('click', () => {
-    openDialog($clearDialog);
-  });
+  document.getElementById('clearCalendar').addEventListener('click', () => openDialog($clearDialog));
   document.getElementById('clearCancel').addEventListener('click', () => closeDialog($clearDialog));
-
-  $clearForm.addEventListener('submit', (e) => {
+  document.getElementById('clearForm').addEventListener('submit', (e) => {
     e.preventDefault();
-    state.days = {};
-    state.template = { bench: 100, squat: 100, deadlift: 100 };
-    try { localStorage.removeItem(STORAGE_KEY); }
-    catch (err) { console.warn('clear failed', err); }
-    selectedDate = null;
-    closeDialog($clearDialog);
-    render();
+    state.days = {}; state.template = { bench: 100, squat: 100, deadlift: 100 };
+    saveState(); selectedDate = null; closeDialog($clearDialog); render();
   });
 
-  /* ---------- инициализация ---------- */
-  loadState();
+  const $settingsDialog = document.getElementById('settingsDialog');
+  const $cfgGistId = document.getElementById('cfgGistId');
+  const $cfgToken = document.getElementById('cfgToken');
+
+  document.getElementById('openSettings').addEventListener('click', () => {
+    const cfg = getConfig(); $cfgGistId.value = cfg.gistId || ''; $cfgToken.value = cfg.token || '';
+    openDialog($settingsDialog);
+  });
+  document.getElementById('settingsCancel').addEventListener('click', () => closeDialog($settingsDialog));
+  document.getElementById('btnForceDownload').addEventListener('click', async () => {
+    const gId = $cfgGistId.value.trim(); const tkn = $cfgToken.value.trim();
+    if (!gId || !tkn) return alert('Заполните ID и Токен перед скачиванием');
+    localStorage.setItem(CFG_GIST_ID, gId); localStorage.setItem(CFG_TOKEN, tkn);
+    await pullFromGist(true);
+    closeDialog($settingsDialog);
+  });
+
+  document.getElementById('settingsForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    localStorage.setItem(CFG_GIST_ID, $cfgGistId.value.trim());
+    localStorage.setItem(CFG_TOKEN, $cfgToken.value.trim());
+    closeDialog($settingsDialog);
+    pullFromGist(true); // Пробуем синхронизироваться сразу после сохранения
+  });
+
+  /* ---------- ИНИЦИАЛИЗАЦИЯ ---------- */
+  loadLocalState();
   const todayWeek = weekOfDate(new Date());
   currentWeek = Math.max(1, todayWeek);
   const todayISO = toISO(new Date());
-  selectedDate = isoInWeek(todayISO, currentWeek)
-    ? todayISO
-    : toISO(weekMonday(currentWeek));
+  selectedDate = isoInWeek(todayISO, currentWeek) ? todayISO : toISO(weekMonday(currentWeek));
   render();
+  
+  // Тихо проверяем облако при загрузке (если есть настройки)
+  setTimeout(() => pullFromGist(false), 500);
 })();
 </script>
 </body>
