@@ -64,9 +64,19 @@
   .set-row.done .set-check { background: var(--green); border-color: var(--green); color: #fff; }
   .set-row.done .set-text { color: var(--muted); }
 
-  .acc-list { display: flex; flex-direction: column; gap: 4px; }
+  /* Обновленный блок подсобки */
+  .acc-list { display: flex; flex-direction: column; gap: 6px; }
   .acc-item { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 10px; background: var(--card2); border: 1px solid var(--border); }
-  .acc-name { flex: 1; font-size: 14px; }
+  .acc-info { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .acc-name { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+  .acc-custom { 
+    background: transparent; border: none; border-bottom: 1px dashed var(--border); 
+    color: var(--accent); font: inherit; font-size: 13px; padding: 2px 0; 
+    width: 100%; border-radius: 0;
+  }
+  .acc-custom:focus { outline: none; border-bottom-color: var(--accent); }
+  .acc-custom::placeholder { color: var(--muted); opacity: 0.6; font-style: italic; font-weight: 400; }
+  
   .acc-sets { display: flex; gap: 5px; flex: 0 0 auto; }
   .acc-set { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--border); background: transparent; color: var(--muted); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; padding: 0; transition: background .12s, border-color .12s, color .12s; }
   .acc-set:active { background: #2c3340; }
@@ -227,7 +237,6 @@
            render();
            showStatus('Данные загружены из облака', 'ok');
         } else {
-           // Если локальные данные есть, а в облаке пусто, возможно, мы первые.
            pushToGist(); 
         }
       }
@@ -263,12 +272,9 @@
   }
 
   function saveState() {
-    // 1. Мгновенно сохраняем локально (на случай потери связи)
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-    
-    // 2. Отправляем в облако с задержкой (чтобы не спамить API при каждом клике)
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(pushToGist, 2000);
+    saveTimer = setTimeout(pushToGist, 2000); // Ждем 2 секунды после последнего действия
   }
 
   /* ---------- ЛОКАЛЬНАЯ ЛОГИКА ---------- */
@@ -343,7 +349,16 @@
     squat: ['Квадрицепс (базовое)', 'Наклоны стоя', 'Квадрицепс (изолированное)', 'Сведения бёдер', 'Икры', 'Пресс'],
     deadlift: ['Верх спины', 'Бицепс бедра', 'Горизонтальные тяги', 'Хват', 'Пресс']
   };
-  function makeAccessory(names) { return names.map(name => ({ name, sets: [{done:false},{done:false},{done:false}] })); }
+  
+  // ДОБАВЛЕНО поле customName для ручного ввода
+  function makeAccessory(names) { 
+    return names.map(name => ({ 
+      name, 
+      customName: '', 
+      sets: [{done:false},{done:false},{done:false}] 
+    })); 
+  }
+  
   function withPlannedFlag(sets) { return sets.map(s => ({ weight: s.weight, reps: s.reps, done: false })); }
 
   function fillTemplate(startWeek, benchStart, squatStart, deadStart) {
@@ -452,7 +467,10 @@
     if (Array.isArray(rec.accessory) && rec.accessory.length) {
       html += '<div class="section-title">Подсобка</div><div class="acc-list">';
       rec.accessory.forEach((a, ai) => {
-        html += '<div class="acc-item"><div class="acc-name">' + a.name + '</div><div class="acc-sets">';
+        // Выводим название и добавляем текстовое поле для уточнения
+        html += '<div class="acc-item"><div class="acc-info"><div class="acc-name">' + a.name + '</div>';
+        html += '<input type="text" class="acc-custom" data-ai="' + ai + '" placeholder="уточнить упражнение..." value="' + (a.customName || '') + '"></div>';
+        html += '<div class="acc-sets">';
         a.sets.forEach((s, si) => {
           html += '<button type="button" class="acc-set ' + (s.done ? 'done' : '') + '" data-section="acc" data-ai="' + ai + '" data-si="' + si + '">' + (si + 1) + '</button>';
         });
@@ -464,6 +482,7 @@
     html += '<div class="bulk-actions"><button type="button" class="bulk-btn" data-action="all">Отметить всё</button><button type="button" class="bulk-btn" data-action="none">Сбросить</button></div>';
     $detail.innerHTML = html;
 
+    // Обработка кликов по галочкам
     $detail.querySelectorAll('.set-row').forEach(btn => {
       btn.addEventListener('click', () => {
         const idx = parseInt(btn.dataset.idx, 10); const r = state.days[selectedDate];
@@ -475,6 +494,7 @@
       });
     });
 
+    // Обработка кликов по кружкам подсобки
     $detail.querySelectorAll('.acc-set').forEach(btn => {
       btn.addEventListener('click', () => {
         const ai = parseInt(btn.dataset.ai, 10); const si = parseInt(btn.dataset.si, 10); const r = state.days[selectedDate];
@@ -482,6 +502,18 @@
         const set = r.accessory[ai].sets[si]; set.done = !set.done; saveState();
         btn.classList.toggle('done', set.done);
         updateProgress(); updateDayBadge(selectedDate);
+      });
+    });
+
+    // Обработка ввода текста в поля уточнений (сохраняем без потери фокуса)
+    $detail.querySelectorAll('.acc-custom').forEach(input => {
+      input.addEventListener('input', (e) => {
+        const ai = parseInt(input.dataset.ai, 10);
+        const r = state.days[selectedDate];
+        if (r && Array.isArray(r.accessory) && r.accessory[ai]) {
+          r.accessory[ai].customName = input.value;
+          saveState(); // Сохранится локально и улетит в облако с задержкой
+        }
       });
     });
 
@@ -557,7 +589,7 @@
     localStorage.setItem(CFG_GIST_ID, $cfgGistId.value.trim());
     localStorage.setItem(CFG_TOKEN, $cfgToken.value.trim());
     closeDialog($settingsDialog);
-    pullFromGist(true); // Пробуем синхронизироваться сразу после сохранения
+    pullFromGist(true); 
   });
 
   /* ---------- ИНИЦИАЛИЗАЦИЯ ---------- */
@@ -568,7 +600,6 @@
   selectedDate = isoInWeek(todayISO, currentWeek) ? todayISO : toISO(weekMonday(currentWeek));
   render();
   
-  // Тихо проверяем облако при загрузке (если есть настройки)
   setTimeout(() => pullFromGist(false), 500);
 })();
 </script>
